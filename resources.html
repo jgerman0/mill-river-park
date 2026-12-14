@@ -102,14 +102,18 @@ body {
 }
 #sticky-nav .sticky-links a:hover { color: #e8dfc8; }
 
-/* ── PAGE BODY ───────────────────────────────────────── */
 #page-body {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   padding: 2.5rem 2.5rem 4rem;
   gap: 2rem;
   max-width: 1400px;
   margin: 0 auto;
+}
+
+#page-body > * {
+  flex: 0 0 calc(20% - 2rem); /* 5 items per row */
 }
 
 /* ── FILTER SIDEBAR ──────────────────────────────────── */
