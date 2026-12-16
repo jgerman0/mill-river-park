@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Northern Red Oak</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Lexend:wght@400;700;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans', sans-serif;
+  margin: 0;
+  background: #f5f3ee;
+}
+
+/* ── STICKY NAV ──────────────────────────────────────── */
+#sticky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  height: 54px;
+  background: #255925;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.28);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#sticky-nav .sticky-brand {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+#sticky-nav .sticky-links {
+  display: flex;
+  gap: 2.5rem;
+}
+
+#sticky-nav .sticky-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.07em;
+  transition: color 0.2s;
+}
+#sticky-nav .sticky-links a:hover { color: #e8dfc8; }
+
+/* ── PAGE BODY ───────────────────────────────────────── */
+#page-body {
+  display: flex;
+  align-items: flex-start;
+  padding: 2.5rem 2.5rem 4rem;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-wrapper {
+  max-width: 999px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #d8d4cc;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.page-header { padding: 72px 24px 16px; border-bottom: 1px solid #d8d4cc; }
+.page-body { display: flex; }
+.plant-title {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a5c1a;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.garden-banner {
+  background: #ebe8e2;
+  text-align: center;
+  padding: 9px 16px;
+  font-size: 0.82rem;
+  color: #444;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 2px;
+}
+.image-column {
+  width: 260px;
+  flex-shrink: 0;
+  border-right: 1px solid #d8d4cc;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.main-img-container {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #f7f9f4;
+  overflow: hidden;
+}
+.main-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.thumb-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.thumb-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.thumb-slot {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 2px solid transparent;
+  overflow: hidden;
+  background: #f7f9f4;
+}
+.thumb-slot.active { border-color: #1a5c1a; }
+.thumb-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.18s ease;
+}
+.thumb-label {
+  font-size: 0.58rem;
+  text-align: center;
+  color: #555;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.info-column {
+  flex: 1;
+  min-width: 0;
+  padding: 18px 20px 24px;
+  overflow: hidden;
+}
+.badges {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.badge-svg {
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+}
+.tabs {
+  display: flex;
+  border-bottom: 2px solid #ccc;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0;
+  padding: 12px 18px;
+  font-family: 'Lexend', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #555;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-bottom: none;
+  background: #f2efe9;
+  margin-right: -1px;
+  position: relative;
+  top: 2px;
+  transition: background 0.15s;
+}
+.tab:hover { background: #e8e4dd; }
+.tab.active { background: #fff; color: #1a5c1a; border-bottom: 2px solid #fff; z-index: 1; }
+.tab-content { border: 1px solid #ccc; border-top: none; padding: 18px 16px 22px; }
+.panel { display: none; }
+.panel.active { display: block; }
+.common-name {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a5c1a;
+  margin-bottom: 2px;
+}
+.scientific-name {
+  font-family: 'Times New Roman', Times, serif;
+  font-style: italic;
+  color: #2e7d2e;
+  font-size: 0.90rem;
+  margin-bottom: 14px;
+}
+.description-text { font-size: 0.88rem; color: #333; line-height: 1.7; margin-bottom: 20px; }
+.benefits-title {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.0rem;
+  font-weight: 700;
+  color: #1a5c1a;
+  margin-bottom: 9px;
+}
+.benefits-list { list-style: disc; padding-left: 20px; font-size: 0.87rem; color: #333; line-height: 1.8; }
+@media (max-width: 560px) {
+  .page-body { flex-direction: column; }
+  .image-column { width: 100%; border-right: none; border-bottom: 1px solid #d8d4cc; }
+}
+</style>
+</head>
+<body>
+
+<nav id="sticky-nav">
+  <span class="sticky-brand">Mill River Park</span>
+  <div class="sticky-links">
+    <a href="homepage.html">Home</a>
+    <a href="pollinatorpage.html">Pollinators</a>
+    <a href="birdpage.html">Birds</a>
+    <a href="peoplepage.html">People</a>
+    <a href="resources.html">Resources</a>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  
+  <div class="page-header">
+    <h1 class="plant-title">Northern Red Oak</h1>
+  </div>
+
+  <div class="page-body">
+
+    <div class="image-column">
+      <div class="main-img-container">
+        <img id="main-image-display"
+             src="images/red-oak/1.webp"
+             alt="Northern Red Oak" />
+      </div>
+
+      <div class="thumb-grid">
+
+        <!-- Stage 1: Sapling (Spring) -->
+        <div class="thumb-item">
+          <div class="thumb-slot active"
+               onclick="swapImage(this,'images/red-oak/2.webp')">
+            <img src="images/red-oak/2.webp"
+                 alt="Sapling – Spring" />
+          </div>
+          <div class="thumb-label">Sapling</div>
+        </div>
+
+        <!-- Stage 2: Full Canopy (Summer) -->
+        <div class="thumb-item">
+          <div class="thumb-slot"
+               onclick="swapImage(this,'images/red-oak/3.jpeg')">
+            <img src="images/red-oak/3.jpeg"
+                 alt="Full Canopy – Summer" />
+          </div>
+          <div class="thumb-label">Canopy</div>
+        </div>
+
+        <!-- Stage 3: Acorns & Foliage (Fall) -->
+        <div class="thumb-item">
+          <div class="thumb-slot"
+               onclick="swapImage(this,'images/red-oak/4.jpg')">
+            <img src="images/red-oak/4.jpg"
+                 alt="Acorns & Foliage – Fall" />
+          </div>
+          <div class="thumb-label">Acorns</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="info-column">
+
+      <div class="badges">
+        <!-- BADGE 1: FULL SUN -->
+        <img class="badge-svg" src="icons/full-sun.svg" alt="Full Sun">
+
+        <!-- BADGE 2: BUTTERFLY / HOST PLANT -->
+        <img class="badge-svg" src="icons/butterfly.svg" alt="Butterfly Host">
+
+        <!-- BADGE 3: WILDLIFE / BIRD VALUE -->
+        <img class="badge-svg" src="icons/wildlife.svg" alt="Wildlife Value">
+
+        <!-- BADGE 4: DROUGHT TOLERANT -->
+        <img class="badge-svg" src="icons/drought-tolerant.svg" alt="Drought Tolerant">
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <div class="tab active" data-panel="description">HOW DOES IT GROW?</div>
+        <div class="tab" data-panel="native">WHERE DOES IT LIVE?</div>
+        <div class="tab" data-panel="facts">WHO USES IT?</div>
+      </div>
+
+      <div class="tab-content">
+        
+        <div class="panel active" id="description">
+          <p class="common-name">Northern Red Oak</p>
+          <p class="scientific-name">Quercus rubra L.</p>
+          <p class="description-text">
+            The Northern red oak is one of the fastest-growing oaks, maturing into a stately, broad-crowned shade tree that typically reaches 60 to 75 feet in height with a comparable spread. It features a straight trunk with dark, ridged bark and large, glossy green leaves with seven to eleven pointed, bristle-tipped lobes. Thriving in full sun and acidic, well-drained soils, it develops a deep taproot that provides strong wind resistance and drought tolerance. In spring, inconspicuous yellowish-green catkins give way to round acorns capped in shallow, saucer-like scales, while autumn transforms its canopy into brilliant shades of russet, brick red, and golden brown.
+          </p>
+        </div>
+        
+        <div class="panel" id="native">
+          <p class="benefits-title">Origins and History</p>
+          <p class="description-text">
+            Native to eastern and central North America, the Northern red oak ranges from Nova Scotia and Ontario south to Georgia and Alabama, and west to Minnesota, Iowa, and Oklahoma. It flourishes in upland forests, mixed hardwood woodlands, mountain slopes, and well-drained valley floors. Adaptable to urban conditions and tolerant of air pollution and compacted soil, it thrives across USDA Hardiness Zones 3 through 8 and has long served as a cornerstone canopy species in northeastern forests.
+          </p>
+        </div>
+        
+        <div class="panel" id="facts">
+          <p class="benefits-title">Did You Know?</p>
+          <p class="description-text">
+            Because of its strength, attractive grain, and resistance to wear, red oak lumber is one of the most prized hardwoods in North America for flooring, furniture, cabinetry, and interior trim. Ecologically, it is a powerhouse keystone species: oaks support more than 500 species of caterpillars, which serve as a critical food source for migrating and nesting songbirds. Its nutrient-rich acorns are a staple autumn and winter food for squirrels, chipmunks, white-tailed deer, wild turkeys, and black bears. Historically, Indigenous peoples leached the bitter tannins from red oak acorns to grind them into flour and used the astringent bark in traditional remedies.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.thumb-slot').forEach(t => t.classList.remove('active'));
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.panel).classList.add('active');
+    });
+  });
+
+  function swapImage(thumbEl, newSrc) {
+    return;
+
+    document.getElementById('main-image-display').src = newSrc;
+    document.querySelectorAll('.thumb-slot').forEach(t => t.classList.remove('active'));
+    thumbEl.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
