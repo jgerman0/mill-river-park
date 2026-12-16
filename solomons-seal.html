@@ -246,15 +246,7 @@ body {
 
       <div class="thumb-grid">
 
-        <!-- Main Image -->
-        <div class="thumb-item">
-          <div class="thumb-slot active"
-               onclick="swapImage(this,'images/solomons-seal/1.webp')">
-            <img src="images/solomons-seal/1.webp"
-                 alt="Solomon's Seal – Full Plant" />
-          </div>
-          <div class="thumb-label">Overview</div>
-        </div>
+       
 
         <!-- Stage 1: Emerging Shoot (Spring) -->
         <div class="thumb-item">
@@ -292,7 +284,6 @@ body {
     <div class="info-column">
 
       <div class="badges">
-        <img class="badge-svg" src="icons/shade.svg" alt="Part to Full Shade">
         <img class="badge-svg" src="icons/pollinator.svg" alt="Pollinator Friendly">
         <img class="badge-svg" src="icons/butterfly.svg" alt="Butterfly Value">
         <img class="badge-svg" src="icons/deer-resistent.svg" alt="Deer Resistant">
@@ -347,9 +338,9 @@ body {
   });
 
   function swapImage(thumbEl, newSrc) {
-    document.getElementById('main-image-display').src = newSrc;
+   /* document.getElementById('main-image-display').src = newSrc;
     document.querySelectorAll('.thumb-slot').forEach(t => t.classList.remove('active'));
-    thumbEl.classList.add('active');
+    thumbEl.classList.add('active');*/
   }
 </script>
 
