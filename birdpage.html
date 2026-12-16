@@ -48,13 +48,49 @@ body {
 }
 #top-bar div.nav a:hover { color: #e8dfc8; }
 
-#top-bar .hero-title {
+#top-bar .hero-content {
   position: absolute;
-  top: 62%;
+  top: 46%;
+  width: min(680px, calc(100% - 3rem));
+  text-align: center;
+}
+
+#top-bar .hero-title {
   font-size: 2.4rem;
   font-weight: 700;
   margin: 0;
   letter-spacing: 0.01em;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+}
+
+#top-bar .hero-title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 0.9rem auto 1rem;
+  border-radius: 2px;
+  background: #7fb069;
+}
+
+#top-bar .hero-description {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: #e8dfc8;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+}
+
+#top-bar .hero-description strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  #top-bar .hero-content { top: 32%; }
+  #top-bar .hero-title { font-size: 1.7rem; }
+  #top-bar .hero-description { font-size: 0.85rem; line-height: 1.5; }
 }
 
 /* ── STICKY NAV ──────────────────────────────────────── */
@@ -305,15 +341,14 @@ body {
 </head>
 <body>
 
-<!-- ── STICKY NAV (appears on scroll) ── -->
 <nav id="sticky-nav">
   <span class="sticky-brand">Mill River Park</span>
   <div class="sticky-links">
-   <a href="homepage.html">Home</a>
+    <a href="homepage.html">Home</a>
     <a href="pollinatorpage.html">Pollinators</a>
     <a href="birdpage.html">Birds</a>
     <a href="peoplepage.html">People</a>
-<a href="resources.html">Resources</a>
+    <a href="resources.html">Resources</a>
   </div>
 </nav>
 
@@ -323,9 +358,14 @@ body {
     <a href="pollinatorpage.html">Pollinators</a>
     <a href="birdpage.html">Birds</a>
     <a href="peoplepage.html">People</a>
-<a href="resources.html">Resources</a>
+    <a href="resources.html">Resources</a>
   </div>
-  <p class="hero-title">Native Plants for Birds</p>
+  <div class="hero-content">
+    <h1 class="hero-title">Native Plants for Birds</h1>
+    <p class="hero-description">
+      Bird populations are an easily trackable indicator of ecosystem health – they are literally “The Canary in a coal mine” … and their populations are dropping rapidly. Plants for birds can help reverse this decline. Plants for birds provide food, cover, and nesting habitat.
+    </p>
+  </div>
 </div>
 
 <div id="page-body">
@@ -333,7 +373,7 @@ body {
   <!-- ── FILTER SIDEBAR ── -->
   <aside id="filter-sidebar">
 
-    <!-- Plant Type (renamed from Product Type; options updated) -->
+    <!-- Plant Type -->
     <div class="filter-section" id="sec-type">
       <div class="filter-section-header" onclick="toggleSection('sec-type')">
         Plant Type <span class="chevron">▾</span>
@@ -385,7 +425,7 @@ body {
       </div>
     </div>
 
-    <!-- Uses (options updated to Food Forest, Wildlife Habitat, Eco-Resilience) -->
+    <!-- Uses -->
     <div class="filter-section" id="sec-uses">
       <div class="filter-section-header" onclick="toggleSection('sec-uses')">
         Uses <span class="chevron">▾</span>
@@ -420,7 +460,7 @@ body {
       </div>
     </div>
 
-    <!-- Harvest Time (NEW) -->
+    <!-- Harvest Time -->
     <div class="filter-section" id="sec-harvest">
       <div class="filter-section-header" onclick="toggleSection('sec-harvest')">
         Harvest Time <span class="chevron">▾</span>
@@ -643,8 +683,6 @@ body {
 </div>
 
 <script>
-  const activeFilters = {};
-
   function toggleSection(id) {
     document.getElementById(id).classList.toggle('collapsed');
   }
@@ -710,16 +748,11 @@ body {
   document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
     cb.addEventListener('change', applyFilters);
   });
-</script>
 
-<script>
   const stickyNav = document.getElementById('sticky-nav');
   const topBar = document.getElementById('top-bar');
-
   const observer = new IntersectionObserver(
-    ([entry]) => {
-      stickyNav.classList.toggle('visible', !entry.isIntersecting);
-    },
+    ([entry]) => { stickyNav.classList.toggle('visible', !entry.isIntersecting); },
     { threshold: 0, rootMargin: '0px' }
   );
   observer.observe(topBar);
