@@ -4,25 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<!-- CUSTOMIZE: Change the browser tab title here -->
 <title>Resources | Mill River Park</title>
 
 <style>
 
-/* =====================================================
-   CUSTOMIZE AREA 1: FONT AND MAIN COLORS
-   Change these variables to customize your page colors.
-===================================================== */
+/* ==========================================
+   CUSTOMIZE 1: FONT AND PAGE COLORS
+========================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap');
 
 :root {
     --main-green: #255925;
     --dark-green: #344b32;
     --text-color: #292d29;
     --page-background: #f5f4f0;
-    --thumbnail-background: #e3e9df;
 }
 
 * {
@@ -32,16 +28,18 @@
 body {
     margin: 0;
     font-family: 'Noto Sans', sans-serif;
+    font-weight: 400;
     color: var(--text-color);
     background: var(--page-background);
 }
 
 
-/* =====================================================
-   CUSTOMIZE AREA 2: BACKGROUND BANNER
-   Change the image filename to use your own photograph.
-   Change height to make the banner taller or shorter.
-===================================================== */
+/* ==========================================
+   CUSTOMIZE 2: BACKGROUND BANNER IMAGE
+
+   Change resources-banner.jpg to your image.
+   Adjust height to change banner size.
+========================================== */
 
 #top-bar {
     height: 272px;
@@ -60,14 +58,12 @@ body {
 
     background-color: var(--dark-green);
     color: white;
-    box-shadow: 0 2px 8px rgba(0,0,0,.12);
 }
 
 
-/* =====================================================
-   CUSTOMIZE AREA 3: TOP NAVIGATION
-   Change the spacing, font size, or navigation links.
-===================================================== */
+/* ==========================================
+   CUSTOMIZE 3: TOP NAVIGATION
+========================================== */
 
 #top-bar .nav {
     position: absolute;
@@ -88,7 +84,7 @@ body {
     color: white;
     text-decoration: none;
     font-size: .82rem;
-    font-weight: 600;
+    font-weight: 400;
     letter-spacing: .06em;
 }
 
@@ -98,10 +94,9 @@ body {
 }
 
 
-/* =====================================================
-   CUSTOMIZE AREA 4: PAGE TITLE
-   Change the title size and position here.
-===================================================== */
+/* ==========================================
+   CUSTOMIZE 4: BANNER TITLE
+========================================== */
 
 .hero-title {
     position: absolute;
@@ -113,16 +108,13 @@ body {
     margin: 0;
 
     font-size: 1.65rem;
-    line-height: 1.25;
-    font-weight: 700;
-    letter-spacing: .01em;
+    font-weight: 400;
 }
 
 
-/* =====================================================
+/* ==========================================
    STICKY NAVIGATION
-   This navigation appears when visitors scroll down.
-===================================================== */
+========================================== */
 
 #sticky-nav {
     position: fixed;
@@ -141,8 +133,6 @@ body {
     justify-content: space-between;
     gap: 20px;
 
-    box-shadow: 0 2px 12px rgba(0,0,0,.22);
-
     transform: translateY(-110%);
     transition: transform .25s ease;
     pointer-events: none;
@@ -156,8 +146,7 @@ body {
 .sticky-brand {
     color: white;
     font-size: .9rem;
-    font-weight: 700;
-    white-space: nowrap;
+    font-weight: 400;
 }
 
 .sticky-links {
@@ -167,11 +156,9 @@ body {
 }
 
 
-/* =====================================================
-   CUSTOMIZE AREA 5: PAGE WIDTH AND GALLERY SIZE
-   Change main width to make the content wider or narrower.
-   Change the minimum thumbnail size to adjust the boxes.
-===================================================== */
+/* ==========================================
+   CUSTOMIZE 5: MAIN PAGE WIDTH
+========================================== */
 
 main {
     width: min(1000px, calc(100% - 48px));
@@ -180,50 +167,60 @@ main {
 }
 
 .resource-section {
-    margin: 0 0 38px;
+    margin-bottom: 38px;
 }
 
-/* Section heading, similar to the plant gallery page */
-
 .results-header {
-    margin: 0 0 17px;
+    margin-bottom: 8px;
 }
 
 .results-header h2 {
     margin: 0;
     color: #555a54;
     font-size: .86rem;
-    font-weight: 600;
-    letter-spacing: .02em;
+    font-weight: 400;
+}
+
+.section-description {
+    max-width: 760px;
+    margin: 0 0 18px;
+
+    color: #626960;
+    font-size: .82rem;
+    font-weight: 400;
+    line-height: 1.6;
 }
 
 
-/* CUSTOMIZE: Thumbnail layout and spacing */
+/* ==========================================
+   CUSTOMIZE 6: GALLERY BOXES
+
+   Change minmax(165px, 1fr) to change
+   thumbnail width and column arrangement.
+========================================== */
 
 .resource-grid {
     display: grid;
 
-    /* Minimum thumbnail width and automatic column arrangement */
     grid-template-columns:
-        repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+        repeat(auto-fill, minmax(min(100%, 165px), 1fr));
 
-    gap: 16px;
+    gap: 20px 16px;
     align-items: start;
 }
 
 .resource-item {
     min-width: 0;
     max-width: 220px;
-    color: inherit;
 }
 
 
-/* =====================================================
-   CUSTOMIZE AREA 6: THUMBNAIL APPEARANCE
-   Change aspect-ratio to change the thumbnail shape.
+/* ==========================================
+   CUSTOMIZE 7: THUMBNAIL APPEARANCE
+
    1 / 1 = square
    16 / 9 = widescreen
-===================================================== */
+========================================== */
 
 .thumbnail-button {
     display: block;
@@ -240,15 +237,16 @@ main {
 
     background: #e4e4dc;
     cursor: pointer;
-    text-align: center;
 }
 
 .thumbnail-button img {
     display: block;
     width: 100%;
     height: 100%;
+
     object-fit: cover;
     object-position: center;
+
     transition: transform .25s ease;
 }
 
@@ -257,65 +255,54 @@ main {
 }
 
 
-/* Website preview thumbnail appearance */
+/* Fallback when a homepage image is missing */
 
-.website-thumbnail {
-    display: flex;
+.thumbnail-fallback {
+    display: none;
+
     width: 100%;
     height: 100%;
 
     align-items: center;
     justify-content: center;
-    flex-direction: column;
-    gap: 9px;
 
-    padding: 16px;
+    padding: 14px;
 
-    background: var(--thumbnail-background);
-    color: #314c35;
+    background: #e3e9df;
+    color: #354b37;
 
-    transition: background .2s ease;
-}
-
-.thumbnail-button:hover .website-thumbnail {
-    background: #d4e0cf;
-}
-
-.website-thumbnail strong {
-    font-family: 'Noto Sans', sans-serif;
-    font-size: .95rem;
-    font-weight: 700;
-    line-height: 1.35;
-}
-
-.website-thumbnail span {
-    font-size: .7rem;
-    font-weight: 500;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    font-size: .88rem;
+    font-weight: 400;
+    text-align: center;
 }
 
 
-/* Resource titles underneath each thumbnail */
+/* ==========================================
+   CUSTOMIZE 8: TITLES AND DESCRIPTIONS
+========================================== */
 
-.resource-item p {
-    margin: 6px 0 2px;
-    color: var(--text-color);
+.resource-item h3 {
+    margin: 6px 0 4px;
+
+    color: #292d29;
     font-size: .82rem;
     line-height: 1.4;
-    font-weight: 500;
+    font-weight: 400;
 }
 
-.resource-item .resource-caption {
-    color: #35623b;
-    font-size: .72rem;
+.resource-item p {
+    margin: 0;
+
+    color: #626960;
+    font-size: .75rem;
+    line-height: 1.55;
+    font-weight: 400;
 }
 
 
-/* =====================================================
-   CUSTOMIZE AREA 7: WEBSITE PREVIEW POP-UP
-   Change the width and height of the preview window here.
-===================================================== */
+/* ==========================================
+   CUSTOMIZE 9: PREVIEW POP-UP
+========================================== */
 
 #preview-modal {
     display: none;
@@ -324,7 +311,8 @@ main {
     inset: 0;
 
     padding: 22px;
-    background: rgba(15,22,16,.78);
+
+    background: rgba(15, 22, 16, .78);
 
     align-items: center;
     justify-content: center;
@@ -343,9 +331,8 @@ main {
 
     overflow: hidden;
     border-radius: 8px;
-    background: white;
 
-    box-shadow: 0 18px 60px rgba(0,0,0,.35);
+    background: white;
 }
 
 .preview-header {
@@ -363,7 +350,7 @@ main {
 #preview-title {
     margin: 0;
     font-size: .95rem;
-    font-weight: 600;
+    font-weight: 400;
 }
 
 .preview-header-actions {
@@ -408,21 +395,25 @@ main {
 }
 
 
-/* FOOTER */
+/* ==========================================
+   FOOTER
+========================================== */
 
 footer {
     padding: 20px;
     text-align: center;
+
     background: var(--main-green);
     color: white;
+
     font-size: .8rem;
+    font-weight: 400;
 }
 
 
-/* =====================================================
+/* ==========================================
    MOBILE RESPONSIVENESS
-   Controls the appearance on smaller screens.
-===================================================== */
+========================================== */
 
 @media (max-width: 700px) {
 
@@ -455,13 +446,8 @@ footer {
         gap: 10px 16px;
     }
 
-    .sticky-links a {
-        font-size: .73rem;
-    }
-
     main {
         width: calc(100% - 32px);
-        padding-top: 24px;
     }
 
     .resource-grid {
@@ -486,15 +472,15 @@ footer {
 </style>
 </head>
 
+
 <body>
 
 
-<!-- =====================================================
-     CUSTOMIZE AREA 8: NAVIGATION LINKS
-     Change href values to match your own HTML filenames.
-===================================================== -->
+<!-- ==========================================
+     CUSTOMIZE 10: NAVIGATION LINKS
+========================================== -->
 
-<nav id="sticky-nav" aria-label="Sticky navigation">
+<nav id="sticky-nav">
 
     <span class="sticky-brand">Mill River Park</span>
 
@@ -509,10 +495,9 @@ footer {
 </nav>
 
 
-<!-- =====================================================
-     CUSTOMIZE AREA 9: HEADER AND BANNER TITLE
-     Change Resources to another page title if needed.
-===================================================== -->
+<!-- ==========================================
+     CUSTOMIZE 11: HEADER
+========================================== -->
 
 <header id="top-bar">
 
@@ -532,13 +517,9 @@ footer {
 <main>
 
 
-<!-- =====================================================
-     CUSTOMIZE AREA 10: WEBSITE RESOURCES
-     Add, remove, or replace website thumbnails here.
-
-     data-preview = website address to load in the pop-up.
-     data-title = name displayed at the top of the pop-up.
-===================================================== -->
+<!-- ==========================================
+     CUSTOMIZE 12: WEBSITE SECTION
+========================================== -->
 
 <section class="resource-section" id="websites">
 
@@ -546,151 +527,203 @@ footer {
         <h2>6 Websites &amp; Guides</h2>
     </div>
 
+    <p class="section-description">
+        Explore organizations, educational guides, and online resources
+        about native plants, organic agriculture, agroforestry, and
+        sustainable landscapes.
+    </p>
+
     <div class="resource-grid">
 
 
-        <!-- WEBSITE 1 -->
+        <!-- WEBSITE 1: CT NOFA -->
 
         <article class="resource-item">
 
             <button class="thumbnail-button" type="button"
                 data-preview="https://ctnofa.org/"
-                data-title="CT NOFA"
-                data-kind="website">
+                data-title="CT NOFA">
 
-                <span class="website-thumbnail">
-                    <strong>CT NOFA</strong>
-                    <span>Preview website</span>
+                <img src="images/ctnofa-homepage.jpg"
+                     alt="CT NOFA homepage"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                <span class="thumbnail-fallback">
+                    CT NOFA Homepage
                 </span>
 
             </button>
 
-            <p>CT NOFA</p>
+            <h3>CT NOFA</h3>
+
+            <p>
+                Explore Connecticut resources related to organic
+                agriculture, sustainable farming, and local food systems.
+            </p>
 
         </article>
 
 
-        <!-- WEBSITE 2 -->
+        <!-- WEBSITE 2: AGROFORESTRY ACCESS -->
 
         <article class="resource-item">
 
             <button class="thumbnail-button" type="button"
                 data-preview="https://conservect.org/northcentral/agroforestry-access/"
-                data-title="CT Agroforestry Access Newsletter"
-                data-kind="website">
+                data-title="CT Agroforestry Access Newsletter">
 
-                <span class="website-thumbnail">
-                    <strong>CT Agroforestry Access</strong>
-                    <span>Preview website</span>
+                <img src="images/agroforestry-access.jpg"
+                     alt="Agroforestry Access webpage"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                <span class="thumbnail-fallback">
+                    Agroforestry Access
                 </span>
 
             </button>
 
-            <p>CT Agroforestry Access Newsletter</p>
+            <h3>CT Agroforestry Access Newsletter</h3>
+
+            <p>
+                Explore newsletter information and resources about
+                agroforestry in Connecticut.
+            </p>
 
         </article>
 
 
-        <!-- WEBSITE 3 -->
+        <!-- WEBSITE 3: HOMEGROWN NATIONAL PARK -->
 
         <article class="resource-item">
 
             <button class="thumbnail-button" type="button"
                 data-preview="https://homegrownnationalpark.org/"
-                data-title="Homegrown National Park"
-                data-kind="website">
+                data-title="Homegrown National Park">
 
-                <span class="website-thumbnail">
-                    <strong>Homegrown National Park</strong>
-                    <span>Preview website</span>
+                <img src="images/homegrown-national-park.jpg"
+                     alt="Homegrown National Park homepage"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                <span class="thumbnail-fallback">
+                    Homegrown National Park
                 </span>
 
             </button>
 
-            <p>Homegrown National Park</p>
+            <h3>Homegrown National Park</h3>
+
+            <p>
+                Learn about creating more native plant habitats
+                in yards, neighborhoods, and communities.
+            </p>
 
         </article>
 
 
-        <!-- WEBSITE 4 -->
+        <!-- WEBSITE 4: AMERICAN BEAUTIES -->
 
         <article class="resource-item">
 
             <button class="thumbnail-button" type="button"
                 data-preview="https://abnativeplants.com/"
-                data-title="American Beauties Native Plants"
-                data-kind="website">
+                data-title="American Beauties Native Plants">
 
-                <span class="website-thumbnail">
-                    <strong>American Beauties Native Plants</strong>
-                    <span>Preview website</span>
+                <img src="images/american-beauties-native-plants.jpg"
+                     alt="American Beauties Native Plants homepage"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                <span class="thumbnail-fallback">
+                    American Beauties Native Plants
                 </span>
 
             </button>
 
-            <p>American Beauties Native Plants</p>
+            <h3>American Beauties Native Plants</h3>
+
+            <p>
+                Browse native plant selections and learn how
+                native plants support local landscapes and wildlife.
+            </p>
 
         </article>
 
 
-        <!-- WEBSITE 5 -->
+        <!-- WEBSITE 5: INDIGENOUS LANDSCAPES -->
 
         <article class="resource-item">
 
             <button class="thumbnail-button" type="button"
                 data-preview="https://lovenativeplants.com/npa"
-                data-title="Indigenous Landscapes"
-                data-kind="website">
+                data-title="Indigenous Landscapes">
 
-                <span class="website-thumbnail">
-                    <strong>Indigenous Landscapes</strong>
-                    <span>Preview website</span>
+                <img src="images/indigenous-landscapes.jpg"
+                     alt="Indigenous Landscapes homepage"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                <span class="thumbnail-fallback">
+                    Indigenous Landscapes
                 </span>
 
             </button>
 
-            <p>Indigenous Landscapes</p>
+            <h3>Indigenous Landscapes</h3>
+
+            <p>
+                Explore native plant landscaping information and ideas
+                connected to local ecology.
+            </p>
 
         </article>
 
 
-        <!-- WEBSITE 6: PDF GUIDE -->
+        <!-- WEBSITE 6: UCONN PLANT GUIDE -->
 
         <article class="resource-item">
 
             <button class="thumbnail-button" type="button"
                 data-preview="https://ipm.cahnr.uconn.edu/wp-content/uploads/sites/3216/2023/06/UConn-Native-and-Sustainable-Plant-Guide.pdf"
-                data-title="UConn Native & Sustainable Plant Guide"
-                data-kind="website">
+                data-title="UConn Native & Sustainable Plant Guide">
 
-                <span class="website-thumbnail">
-                    <strong>UConn Native &amp; Sustainable Plant Guide</strong>
-                    <span>Preview PDF</span>
+                <img src="images/uconn-native-plant-guide.jpg"
+                     alt="UConn Native Plant Guide"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                <span class="thumbnail-fallback">
+                    UConn Plant Guide
                 </span>
 
             </button>
 
-            <p>UConn Native &amp; Sustainable Plant Guide</p>
+            <h3>UConn Native &amp; Sustainable Plant Guide</h3>
+
+            <p>
+                View a University of Connecticut guide with information
+                about native and sustainable plant choices.
+            </p>
 
         </article>
 
+
     </div>
+
 </section>
 
 
 
-<!-- =====================================================
-     CUSTOMIZE AREA 11: MOVIES AND VIDEOS
-     Add or replace your video thumbnails here.
-
-     YouTube video ID is the text after "v=" in a YouTube URL.
-===================================================== -->
+<!-- ==========================================
+     CUSTOMIZE 13: MOVIES AND VIDEOS
+========================================== -->
 
 <section class="resource-section" id="videos">
 
     <div class="results-header">
         <h2>2 Movies &amp; Videos</h2>
     </div>
+
+    <p class="section-description">
+        Watch videos and explore films related to native plant
+        agriculture, sustainable landscapes, and environmental topics.
+    </p>
 
     <div class="resource-grid">
 
@@ -705,26 +738,22 @@ footer {
 
                 data-open="https://youtu.be/-BeTiiD7weo"
 
-                data-title="The Potential of Native Plant Agriculture"
-
-                data-kind="video">
-
-                <!-- CUSTOMIZE: Change the YouTube video ID in this image URL too. -->
+                data-title="The Potential of Native Plant Agriculture">
 
                 <img
                     src="https://img.youtube.com/vi/-BeTiiD7weo/hqdefault.jpg"
-                    alt="The Potential of Native Plant Agriculture video thumbnail">
+                    alt="The Potential of Native Plant Agriculture">
 
             </button>
 
-            <p>The Potential of Native Plant Agriculture</p>
+            <h3>The Potential of Native Plant Agriculture</h3>
 
-            <p class="resource-caption">
-                Select the thumbnail to watch
+            <p>
+                Watch a video exploring the potential of native plant
+                agriculture and its role in sustainable growing.
             </p>
 
         </article>
-
 
 
         <!-- VIDEO 2: GROUNDSWELL -->
@@ -735,34 +764,33 @@ footer {
 
                 data-preview="https://bigpictureranch.com/groundswell/"
 
-                data-title="Groundswell"
+                data-title="Groundswell">
 
-                data-kind="website">
-
-                <!-- =================================================
-                     CUSTOMIZE: GROUNDSWELL FILM THUMBNAIL
-
-                     Put your film poster or screenshot inside images.
-
-                     Change the filename if your image is different.
-                ================================================== -->
+                <!-- CUSTOMIZE: Add your own Groundswell film poster here -->
 
                 <img
                     src="images/groundswell-film.jpg"
-                    alt="Groundswell film poster">
+                    alt="Groundswell film poster"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                <span class="thumbnail-fallback">
+                    Groundswell Film Poster
+                </span>
 
             </button>
 
-            <p>Groundswell</p>
+            <h3>Groundswell</h3>
 
-            <p class="resource-caption">
-                Select the thumbnail to preview the film page
+            <p>
+                Visit the Groundswell film webpage to learn more
+                about the film and its project.
             </p>
 
         </article>
 
 
     </div>
+
 </section>
 
 
@@ -777,14 +805,13 @@ footer {
 
 
 
-<!-- =====================================================
+<!-- ==========================================
      WEBSITE AND VIDEO PREVIEW POP-UP
-     The JavaScript below controls this window.
-===================================================== -->
+========================================== -->
 
 <div id="preview-modal" role="dialog"
-    aria-modal="true"
-    aria-labelledby="preview-title">
+     aria-modal="true"
+     aria-labelledby="preview-title">
 
     <div class="preview-window">
 
@@ -795,15 +822,15 @@ footer {
             <div class="preview-header-actions">
 
                 <a id="preview-open-link"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer">
+                   href="#"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     Open in new tab
                 </a>
 
                 <button id="close-preview"
-                    type="button"
-                    aria-label="Close preview">
+                        type="button"
+                        aria-label="Close preview">
                     ×
                 </button>
 
@@ -812,15 +839,15 @@ footer {
         </div>
 
         <iframe id="preview-frame"
-            title="Resource preview"
-            src="about:blank"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowfullscreen>
+                title="Resource preview"
+                src="about:blank"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen>
         </iframe>
 
         <p class="preview-note">
             Some websites block embedded previews.
-            If a website does not display here,
+            If a website does not appear here,
             use "Open in new tab" above.
         </p>
 
@@ -832,10 +859,9 @@ footer {
 
 <script>
 
-/* =====================================================
-   CUSTOMIZE AREA 12: STICKY NAVIGATION
-   Controls when the navigation appears while scrolling.
-===================================================== */
+/* ==========================================
+   CUSTOMIZE 14: STICKY NAVIGATION
+========================================== */
 
 const stickyNav = document.getElementById('sticky-nav');
 const topBar = document.getElementById('top-bar');
@@ -855,12 +881,12 @@ if ('IntersectionObserver' in window) {
 }
 
 
+/* ==========================================
+   CUSTOMIZE 15: PREVIEW WINDOW FUNCTION
 
-/* =====================================================
-   CUSTOMIZE AREA 13: PREVIEW WINDOW FUNCTION
-   Opens the selected website or video in the pop-up.
-   You generally do not need to change this section.
-===================================================== */
+   Opens the selected website or video.
+   You generally do not need to edit this.
+========================================== */
 
 const previewModal = document.getElementById('preview-modal');
 
@@ -873,45 +899,36 @@ const previewOpenLink = document.getElementById('preview-open-link');
 const closePreviewButton = document.getElementById('close-preview');
 
 
-// Open the selected preview
-
-function openPreview(button) {
-
-    const previewUrl = button.dataset.preview;
-
-    const openUrl = button.dataset.open || previewUrl;
-
-    const title = button.dataset.title;
-
-    previewTitle.textContent = title;
-
-    previewOpenLink.href = openUrl;
-
-    previewFrame.src = previewUrl;
-
-    previewModal.classList.add('open');
-
-    document.body.style.overflow = 'hidden';
-
-    closePreviewButton.focus();
-
-}
-
-
-// Connect all thumbnail buttons to the preview function
+// Open selected website or video
 
 document.querySelectorAll('.thumbnail-button').forEach(button => {
 
     button.addEventListener('click', () => {
 
-        openPreview(button);
+        const previewUrl = button.dataset.preview;
+
+        const openUrl = button.dataset.open || previewUrl;
+
+        const title = button.dataset.title;
+
+        previewTitle.textContent = title;
+
+        previewOpenLink.href = openUrl;
+
+        previewFrame.src = previewUrl;
+
+        previewModal.classList.add('open');
+
+        document.body.style.overflow = 'hidden';
+
+        closePreviewButton.focus();
 
     });
 
 });
 
 
-// Close the preview window
+// Close preview window
 
 function closePreview() {
 
@@ -926,20 +943,18 @@ function closePreview() {
 closePreviewButton.addEventListener('click', closePreview);
 
 
-// Close preview when clicking outside the window
+// Close when clicking outside the preview
 
 previewModal.addEventListener('click', event => {
 
     if (event.target === previewModal) {
-
         closePreview();
-
     }
 
 });
 
 
-// Close preview with the Escape key
+// Close with Escape key
 
 document.addEventListener('keydown', event => {
 
@@ -947,9 +962,7 @@ document.addEventListener('keydown', event => {
         event.key === 'Escape' &&
         previewModal.classList.contains('open')
     ) {
-
         closePreview();
-
     }
 
 });
