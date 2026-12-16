@@ -48,13 +48,49 @@ body {
 }
 #top-bar div.nav a:hover { color: #e8dfc8; }
 
-#top-bar .hero-title {
+#top-bar .hero-content {
   position: absolute;
-  top: 62%;
+  top: 46%;
+  width: min(680px, calc(100% - 3rem));
+  text-align: center;
+}
+
+#top-bar .hero-title {
   font-size: 2.4rem;
   font-weight: 700;
   margin: 0;
   letter-spacing: 0.01em;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+}
+
+#top-bar .hero-title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 0.9rem auto 1rem;
+  border-radius: 2px;
+  background: #7fb069;
+}
+
+#top-bar .hero-description {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: #e8dfc8;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+}
+
+#top-bar .hero-description strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  #top-bar .hero-content { top: 32%; }
+  #top-bar .hero-title { font-size: 1.7rem; }
+  #top-bar .hero-description { font-size: 0.85rem; line-height: 1.5; }
 }
 
 /* ── STICKY NAV ──────────────────────────────────────── */
@@ -324,7 +360,15 @@ body {
     <a href="peoplepage.html">People</a>
 <a href="resources.html">Resources</a>
   </div>
-  <p class="hero-title">Native Plants for Pollinators</p>
+  <div class="hero-content">
+    <h1 class="hero-title">Native Plants for Pollinators</h1>
+    <p class="hero-description">
+     Pollinator populations are crashing.
+      Pollinators play a key role in transferring solar energy from plants to animals
+      in our food web. The most common pollinators are insects, including bees and
+      butterflies, and they are also the most sensitive to habitat loss.
+    </p>
+  </div>
 </div>
 
 <div id="page-body">
