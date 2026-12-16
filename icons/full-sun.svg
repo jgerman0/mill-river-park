@@ -1,0 +1,52 @@
+ <svg class="badge-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Full Sun">
+          <circle cx="50" cy="50" r="49" fill="#F5B800"/>
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#C85000" stroke-width="3.5"/>
+
+          <!-- Outer glow halo -->
+          <circle cx="50" cy="47" r="23" fill="#C85000" opacity="0.25"/>
+
+          <!-- Tapered pointed rays (12 rays, like a real sun) -->
+          <g fill="#C85000">
+            <!-- Top -->
+            <polygon points="50,14 47,24 53,24"/>
+            <!-- Top-right -->
+            <polygon points="68,20 60,27 65,31"/>
+            <!-- Right -->
+            <polygon points="82,47 72,44 72,50"/>
+            <!-- Bottom-right -->
+            <polygon points="68,74 61,63 65,59"/>
+            <!-- Bottom -->
+            <polygon points="50,80 53,70 47,70"/>
+            <!-- Bottom-left -->
+            <polygon points="32,74 39,63 35,59"/>
+            <!-- Left -->
+            <polygon points="18,47 28,50 28,44"/>
+            <!-- Top-left -->
+            <polygon points="32,20 40,27 35,31"/>
+
+            <!-- Diagonal short rays between main rays -->
+            <polygon points="62,16 57,24 60,26"/>
+            <polygon points="78,33 69,37 71,41"/>
+            <polygon points="78,61 69,57 71,53"/>
+            <polygon points="62,78 57,70 60,68"/>
+            <polygon points="38,78 43,70 40,68"/>
+            <polygon points="22,61 31,57 29,53"/>
+            <polygon points="22,33 31,37 29,41"/>
+            <polygon points="38,16 43,24 40,26"/>
+          </g>
+
+          <!-- Sun core -->
+          <circle cx="50" cy="47" r="16" fill="#C85000"/>
+          <!-- Inner bright center -->
+          <circle cx="50" cy="47" r="10" fill="#E8950A"/>
+          <!-- Highlight -->
+          <circle cx="45" cy="43" r="4" fill="#F5B800" opacity="0.5"/>
+
+          <defs>
+            <path id="arcFS" d="M 14,65 A 38,38 0 0,0 86,65"/>
+          </defs>
+          <text font-family="'Lexend', Arial, sans-serif" font-size="10.5" font-weight="900" fill="#1a3e8c" letter-spacing="0.5">
+            <textPath href="#arcFS" startOffset="50%" text-anchor="middle">FULL SUN</textPath>
+          </text>
+        </svg>
+
