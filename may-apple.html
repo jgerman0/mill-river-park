@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mayapple</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Lexend:wght@400;700;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans', sans-serif;
+  margin: 0;
+  background: #f5f3ee;
+}
+
+/* ── STICKY NAV ──────────────────────────────────────── */
+#sticky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  height: 54px;
+  background: #255925;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.28);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#sticky-nav .sticky-brand {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+#sticky-nav .sticky-links {
+  display: flex;
+  gap: 2.5rem;
+}
+
+#sticky-nav .sticky-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.07em;
+  transition: color 0.2s;
+}
+#sticky-nav .sticky-links a:hover { color: #e8dfc8; }
+
+/* ── PAGE BODY ───────────────────────────────────────── */
+#page-body {
+  display: flex;
+  align-items: flex-start;
+  padding: 2.5rem 2.5rem 4rem;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-wrapper {
+  max-width: 999px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #d8d4cc;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.page-header { padding: 72px 24px 16px; border-bottom: 1px solid #d8d4cc; }
+.page-body { display: flex; }
+.plant-title {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a5c1a;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.garden-banner {
+  background: #ebe8e2;
+  text-align: center;
+  padding: 9px 16px;
+  font-size: 0.82rem;
+  color: #444;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 2px;
+}
+.image-column {
+  width: 260px;
+  flex-shrink: 0;
+  border-right: 1px solid #d8d4cc;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.main-img-container {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #f7f9f4;
+  overflow: hidden;
+}
+.main-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.thumb-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.thumb-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.thumb-slot {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 2px solid transparent;
+  overflow: hidden;
+  background: #f7f9f4;
+}
+.thumb-slot.active { border-color: #1a5c1a; }
+.thumb-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.18s ease;
+}
+.thumb-label {
+  font-size: 0.58rem;
+  text-align: center;
+  color: #555;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.info-column {
+  flex: 1;
+  min-width: 0;
+  padding: 18px 20px 24px;
+  overflow: hidden;
+}
+.badges {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.badge-svg {
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+}
+.tabs {
+  display: flex;
+  border-bottom: 2px solid #ccc;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0;
+  padding: 12px 18px;
+  font-family: 'Lexend', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #555;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-bottom: none;
+  background: #f2efe9;
+  margin-right: -1px;
+  position: relative;
+  top: 2px;
+  transition: background 0.15s;
+}
+.tab:hover { background: #e8e4dd; }
+.tab.active { background: #fff; color: #1a5c1a; border-bottom: 2px solid #fff; z-index: 1; }
+.tab-content { border: 1px solid #ccc; border-top: none; padding: 18px 16px 22px; }
+.panel { display: none; }
+.panel.active { display: block; }
+.common-name {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a5c1a;
+  margin-bottom: 2px;
+}
+.scientific-name {
+  font-family: 'Times New Roman', Times, serif;
+  font-style: italic;
+  color: #2e7d2e;
+  font-size: 0.90rem;
+  margin-bottom: 14px;
+}
+.description-text { font-size: 0.88rem; color: #333; line-height: 1.7; margin-bottom: 20px; }
+.benefits-title {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.0rem;
+  font-weight: 700;
+  color: #1a5c1a;
+  margin-bottom: 9px;
+}
+.benefits-list { list-style: disc; padding-left: 20px; font-size: 0.87rem; color: #333; line-height: 1.8; }
+@media (max-width: 560px) {
+  .page-body { flex-direction: column; }
+  .image-column { width: 100%; border-right: none; border-bottom: 1px solid #d8d4cc; }
+}
+</style>
+</head>
+<body>
+
+<nav id="sticky-nav">
+  <span class="sticky-brand">Mill River Park</span>
+  <div class="sticky-links">
+    <a href="homepage.html">Home</a>
+    <a href="pollinatorpage.html">Pollinators</a>
+    <a href="birdpage.html">Birds</a>
+    <a href="peoplepage.html">People</a>
+    <a href="resources.html">Resources</a>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  
+  <div class="page-header">
+    <h1 class="plant-title">Mayapple</h1>
+  </div>
+
+  <div class="page-body">
+
+    <div class="image-column">
+      <div class="main-img-container">
+        <img id="main-image-display"
+             src="images/mayapple/1.webp"
+             alt="Mayapple" />
+      </div>
+
+      <div class="thumb-grid">
+
+        <!-- Stage 1: Emerging Shoot (Spring) -->
+        <div class="thumb-item">
+          <div class="thumb-slot active"
+               onclick="swapImage(this,'images/mayapple/2.webp')">
+            <img src="images/mayapple/2.webp"
+                 alt="Emerging Shoot – Spring" />
+          </div>
+          <div class="thumb-label">Sprout</div>
+        </div>
+
+        <!-- Stage 2: In Bloom (Late Spring) -->
+        <div class="thumb-item">
+          <div class="thumb-slot"
+               onclick="swapImage(this,'images/mayapple/3.jpeg')">
+            <img src="images/mayapple/3.jpeg"
+                 alt="In Bloom – Late Spring" />
+          </div>
+          <div class="thumb-label">In Bloom</div>
+        </div>
+
+        <!-- Stage 3: Fruit (Summer) -->
+        <div class="thumb-item">
+          <div class="thumb-slot"
+               onclick="swapImage(this,'images/mayapple/4.jpg')">
+            <img src="images/mayapple/4.jpg"
+                 alt="Fruit – Summer" />
+          </div>
+          <div class="thumb-label">Fruit</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="info-column">
+
+      <div class="badges">
+        <!-- BADGE 1: SHADE -->
+        <img class="badge-svg" src="icons/shade.svg" alt="Part to Full Shade">
+
+        <!-- BADGE 2: DEER RESISTANT -->
+        <img class="badge-svg" src="icons/deer-resistent.svg" alt="Deer Resistant">
+
+        <!-- BADGE 3: POLLINATOR -->
+        <img class="badge-svg" src="icons/pollinator.svg" alt="Pollinator Friendly">
+
+        <!-- BADGE 4: BUTTERFLY -->
+        <img class="badge-svg" src="icons/butterfly.svg" alt="Butterfly Value">
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <div class="tab active" data-panel="description">HOW DOES IT GROW?</div>
+        <div class="tab" data-panel="native">WHERE DOES IT LIVE?</div>
+        <div class="tab" data-panel="facts">WHO USES IT?</div>
+      </div>
+
+      <div class="tab-content">
+        
+        <div class="panel active" id="description">
+          <p class="common-name">Mayapple</p>
+          <p class="scientific-name">Podophyllum peltatum L.</p>
+          <p class="description-text">
+            The mayapple is a spring-blooming woodland perennial that emerges from underground rhizomes in early spring, unfolding like tiny green umbrellas to a height of 12 to 18 inches. Spreading steadily through creeping roots, it forms lush, clonal colonies across the forest floor. Plants with a single stem remain non-flowering, while mature plants produce a Y-shaped forked stem that cradles a single waxy, white, nodding blossom beneath the leaf canopy in May. By mid-summer, the flower develops into a fleshy, lemon-shaped yellow-green fruit before the entire plant goes dormant and dies back to the ground by late summer.
+          </p>
+        </div>
+        
+        <div class="panel" id="native">
+          <p class="benefits-title">Origins and History</p>
+          <p class="description-text">
+            Native to eastern North America, the mayapple grows from southern Quebec and Ontario down to Florida and west into Minnesota, Kansas, and Texas. It thrives in the dappled to full shade of rich, moist deciduous woodlands, stream valleys, and shaded forest edges where leaf litter keeps the soil cool and humus-rich. Well-suited to USDA Hardiness Zones 3 through 8, it is a classic spring ephemeral that takes advantage of early sunlight before overhead forest trees leaf out completely.
+          </p>
+        </div>
+        
+        <div class="panel" id="facts">
+          <p class="benefits-title">Did You Know?</p>
+          <p class="description-text">
+            Nearly every part of the mayapple—its roots, stems, leaves, and unripe seeds—contains potent toxic compounds, making it naturally resistant to deer and rabbits. Only the fully ripe, yellow fruit is edible, offering a sweet, tropical flavor prized by Eastern box turtles, raccoons, opossums, and occasionally foragers making preserves. In modern medicine, compounds isolated from mayapple rhizomes (podophyllotoxin) have been developed into vital treatments for skin conditions and chemotherapy drugs. Historically, Indigenous peoples used small, carefully prepared doses of the root in traditional medicine and as a natural insecticide for crops.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.thumb-slot').forEach(t => t.classList.remove('active'));
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.panel).classList.add('active');
+    });
+  });
+
+  function swapImage(thumbEl, newSrc) {
+    return;
+
+    document.getElementById('main-image-display').src = newSrc;
+    document.querySelectorAll('.thumb-slot').forEach(t => t.classList.remove('active'));
+    thumbEl.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
