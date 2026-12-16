@@ -1,0 +1,43 @@
+ <svg class="badge-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nitrogen Fixer">
+          <circle cx="50" cy="50" r="49" fill="#F5B800"/>
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#C85000" stroke-width="3.5"/>
+
+          <!-- Soil line -->
+          <line x1="18" y1="52" x2="82" y2="52" stroke="#C85000" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 3"/>
+
+          <!-- Above-ground stem + leaves -->
+          <line x1="50" y1="52" x2="50" y2="24" stroke="#C85000" stroke-width="3" stroke-linecap="round"/>
+          <!-- Left leaf -->
+          <ellipse cx="40" cy="33" rx="9" ry="5" fill="#C85000" transform="rotate(-35 40 33)"/>
+          <!-- Right leaf -->
+          <ellipse cx="60" cy="33" rx="9" ry="5" fill="#C85000" transform="rotate(35 60 33)"/>
+          <!-- Top leaf -->
+          <ellipse cx="50" cy="22" rx="5" ry="8" fill="#C85000"/>
+
+          <!-- Main root down -->
+          <line x1="50" y1="52" x2="50" y2="78" stroke="#C85000" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Side roots -->
+          <path d="M50,60 Q38,62 30,68" fill="none" stroke="#C85000" stroke-width="2" stroke-linecap="round"/>
+          <path d="M50,60 Q62,62 70,68" fill="none" stroke="#C85000" stroke-width="2" stroke-linecap="round"/>
+          <path d="M50,70 Q40,72 34,76" fill="none" stroke="#C85000" stroke-width="2" stroke-linecap="round"/>
+          <path d="M50,70 Q60,72 66,76" fill="none" stroke="#C85000" stroke-width="2" stroke-linecap="round"/>
+
+          <!-- Nitrogen-fixing nodules (small circles on root tips) -->
+          <circle cx="29" cy="69" r="4" fill="#C85000"/>
+          <circle cx="71" cy="69" r="4" fill="#C85000"/>
+          <circle cx="33" cy="77" r="3.5" fill="#C85000"/>
+          <circle cx="67" cy="77" r="3.5" fill="#C85000"/>
+          <circle cx="50" cy="79" r="4" fill="#C85000"/>
+          <!-- Shine on nodules -->
+          <circle cx="28" cy="68" r="1.3" fill="#F5B800" opacity="0.5"/>
+          <circle cx="70" cy="68" r="1.3" fill="#F5B800" opacity="0.5"/>
+          <circle cx="49" cy="78" r="1.5" fill="#F5B800" opacity="0.5"/>
+
+          <defs>
+            <path id="arcNF" d="M 14,65 A 38,38 0 0,0 86,65"/>
+          </defs>
+          <text font-family="'Lexend', Arial, sans-serif" font-size="9.5" font-weight="900" fill="#1a3e8c" letter-spacing="0.5">
+            <textPath href="#arcNF" startOffset="50%" text-anchor="middle">NITROGEN FIXER</textPath>
+          </text>
+        </svg>
+
