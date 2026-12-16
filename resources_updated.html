@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources | Mill River Park</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Noto Sans', sans-serif;
+    color: #26352b;
+    background: #f5f3ee;
+}
+
+/* HEADER */
+#top-bar {
+    min-height: 350px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 48px 6%;
+    color: #fff;
+    background:
+        linear-gradient(rgba(15, 28, 18, .45), rgba(15, 28, 18, .68)),
+        url("images/resources.jpg") center/cover no-repeat,
+        #263b2a;
+}
+
+#top-bar .nav {
+    position: absolute;
+    top: 28px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 0 20px;
+}
+
+#top-bar .nav a, #sticky-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: .95rem;
+    font-weight: 600;
+    letter-spacing: .03em;
+}
+#top-bar .nav a:hover, #sticky-nav a:hover { color: #d9e8c9; }
+
+.hero-title {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    font-size: clamp(2.5rem, 6vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -.03em;
+}
+
+/* STICKY NAV */
+#sticky-nav {
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    right: 0;
+    min-height: 58px;
+    padding: 12px 5%;
+    background: #255925;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.2);
+    transform: translateY(-110%);
+    transition: transform .25s ease;
+}
+#sticky-nav.visible { transform: translateY(0); }
+.sticky-brand { color: white; font-weight: 800; white-space: nowrap; }
+.sticky-links { display: flex; flex-wrap: wrap; gap: 22px; }
+
+/* PAGE CONTENT */
+main {
+    width: min(1180px, 92%);
+    margin: 0 auto;
+    padding: 55px 0 80px;
+}
+.intro {
+    max-width: 780px;
+    margin-bottom: 42px;
+    line-height: 1.75;
+    color: #5c665d;
+}
+.resource-section { margin-top: 48px; }
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 10px;
+}
+.section-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #e3ecdf;
+    font-size: 1.35rem;
+}
+.section-heading h2 {
+    margin: 0;
+    color: #24452d;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.section-description {
+    margin: 0 0 22px;
+    color: #69736a;
+    line-height: 1.6;
+}
+
+/* RESOURCE CARDS */
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 18px;
+}
+.resource-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 185px;
+    padding: 23px;
+    border: 1px solid #e0e4dc;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(35,55,38,.05);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.resource-card:hover {
+    transform: translateY(-4px);
+    border-color: #9bb99a;
+    box-shadow: 0 10px 24px rgba(35,55,38,.11);
+}
+.resource-type {
+    margin-bottom: 12px;
+    color: #56805a;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+.resource-card h3 {
+    margin: 0 0 10px;
+    color: #2d4933;
+    font-size: 1.08rem;
+    line-height: 1.45;
+}
+.resource-card p {
+    margin: 0 0 18px;
+    color: #69736a;
+    font-size: .9rem;
+    line-height: 1.55;
+}
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+}
+.preview-button, .open-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font: inherit;
+    font-size: .84rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+.preview-button { color: #fff; background: #2f6b3b; }
+.preview-button:hover { background: #24552e; }
+.open-link { color: #2f6338; background: #edf3e9; }
+.open-link:hover { background: #dfeadd; }
+
+/* VIDEO EMBED */
+.video-card { min-height: 0; }
+.video-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    margin: 8px 0 16px;
+    border-radius: 10px;
+    background: #17251a;
+}
+.video-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* PREVIEW POP-UP */
+#preview-modal {
+    display: none;
+    position: fixed;
+    z-index: 500;
+    inset: 0;
+    padding: 24px;
+    background: rgba(12, 22, 14, .78);
+    align-items: center;
+    justify-content: center;
+}
+#preview-modal.open { display: flex; }
+.preview-window {
+    display: flex;
+    flex-direction: column;
+    width: min(1100px, 96vw);
+    height: min(760px, 90vh);
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 20px 70px rgba(0,0,0,.35);
+}
+.preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 18px;
+    background: #255925;
+    color: #fff;
+}
+#preview-title { margin: 0; font-size: 1rem; }
+.preview-header-actions { display: flex; align-items: center; gap: 10px; }
+#preview-open-link {
+    color: #fff;
+    font-size: .85rem;
+    text-decoration: underline;
+}
+#close-preview {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255,255,255,.16);
+    color: white;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+#preview-frame {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: #fff;
+}
+.preview-note {
+    margin: 0;
+    padding: 9px 16px;
+    color: #5c665d;
+    background: #f3f5f1;
+    font-size: .78rem;
+}
+
+/* FOOTER */
+footer {
+    padding: 25px 5%;
+    text-align: center;
+    color: #e9efe7;
+    background: #24452d;
+    font-size: .88rem;
+}
+
+@media (max-width: 700px) {
+    #top-bar { min-height: 300px; padding-bottom: 35px; }
+    #top-bar .nav { gap: 13px 20px; top: 20px; }
+    #top-bar .nav a { font-size: .82rem; }
+    #sticky-nav { align-items: flex-start; flex-direction: column; }
+    .sticky-links { gap: 10px 16px; }
+    .sticky-links a { font-size: .8rem !important; }
+    main { padding-top: 38px; }
+    #preview-modal { padding: 8px; }
+    .preview-window { width: 100%; height: 94vh; }
+}
+</style>
+</head>
+
+<body>
+
+<nav id="sticky-nav" aria-label="Sticky navigation">
+    <span class="sticky-brand">Mill River Park</span>
+    <div class="sticky-links">
+        <a href="homepage.html">Home</a>
+        <a href="pollinatorpage.html">Pollinators</a>
+        <a href="birdpage.html">Birds</a>
+        <a href="peoplepage.html">People</a>
+        <a href="resources.html">Resources</a>
+    </div>
+</nav>
+
+<header id="top-bar">
+    <nav class="nav" aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <a href="pollinatorpage.html">Pollinators</a>
+        <a href="birdpage.html">Birds</a>
+        <a href="peoplepage.html">People</a>
+        <a href="resources.html">Resources</a>
+    </nav>
+    <h1 class="hero-title">Resources</h1>
+</header>
+
+<main>
+    <p class="intro">
+        Explore these websites, guides, and videos to learn more about native plants,
+        sustainable landscapes, agroforestry, and native plant agriculture.
+        Select <strong>Preview</strong> to view a resource in a pop-up window, or
+        choose <strong>Open website</strong> to visit it in a new browser tab.
+    </p>
+
+    <!-- WEBSITES AND READING MATERIAL -->
+    <section class="resource-section" id="websites">
+        <div class="section-heading">
+            <span class="section-icon" aria-hidden="true">🌿</span>
+            <h2>Websites &amp; Guides</h2>
+        </div>
+        <p class="section-description">
+            Organizations, native plant resources, newsletters, and guides.
+        </p>
+
+        <div class="resource-grid">
+            <article class="resource-card">
+                <span class="resource-type">Organization</span>
+                <h3>CT NOFA</h3>
+                <p>Connect with resources related to organic agriculture in Connecticut.</p>
+                <div class="card-actions">
+                    <button class="preview-button" data-preview="https://ctnofa.org/" data-title="CT NOFA">Preview</button>
+                    <a class="open-link" href="https://ctnofa.org/" target="_blank" rel="noopener noreferrer">Open website ↗</a>
+                </div>
+            </article>
+
+            <article class="resource-card">
+                <span class="resource-type">Newsletter</span>
+                <h3>CT Agroforestry Access Newsletter</h3>
+                <p>Explore Connecticut agroforestry information and updates.</p>
+                <div class="card-actions">
+                    <button class="preview-button" data-preview="https://conservect.org/northcentral/agroforestry-access/" data-title="CT Agroforestry Access Newsletter">Preview</button>
+                    <a class="open-link" href="https://conservect.org/northcentral/agroforestry-access/" target="_blank" rel="noopener noreferrer">Open website ↗</a>
+                </div>
+            </article>
+
+            <article class="resource-card">
+                <span class="resource-type">Native Plant Initiative</span>
+                <h3>Homegrown National Park</h3>
+                <p>Learn about supporting biodiversity through native plants and habitats.</p>
+                <div class="card-actions">
+                    <button class="preview-button" data-preview="https://homegrownnationalpark.org/" data-title="Homegrown National Park">Preview</button>
+                    <a class="open-link" href="https://homegrownnationalpark.org/" target="_blank" rel="noopener noreferrer">Open website ↗</a>
+                </div>
+            </article>
+
+            <article class="resource-card">
+                <span class="resource-type">Native Plants</span>
+                <h3>American Beauties Native Plants</h3>
+                <p>Browse information about native plants and planting options.</p>
+                <div class="card-actions">
+                    <button class="preview-button" data-preview="https://abnativeplants.com/" data-title="American Beauties Native Plants">Preview</button>
+                    <a class="open-link" href="https://abnativeplants.com/" target="_blank" rel="noopener noreferrer">Open website ↗</a>
+                </div>
+            </article>
+
+            <article class="resource-card">
+                <span class="resource-type">Landscape Resource</span>
+                <h3>Indigenous Landscapes</h3>
+                <p>Explore native plant and landscape information.</p>
+                <div class="card-actions">
+                    <button class="preview-button" data-preview="https://lovenativeplants.com/npa" data-title="Indigenous Landscapes">Preview</button>
+                    <a class="open-link" href="https://lovenativeplants.com/npa" target="_blank" rel="noopener noreferrer">Open website ↗</a>
+                </div>
+            </article>
+
+            <article class="resource-card">
+                <span class="resource-type">PDF Guide</span>
+                <h3>UConn Native &amp; Sustainable Plant Guide</h3>
+                <p>Open the University of Connecticut native and sustainable plant guide.</p>
+                <div class="card-actions">
+                    <button class="preview-button" data-preview="https://ipm.cahnr.uconn.edu/wp-content/uploads/sites/3216/2023/06/UConn-Native-and-Sustainable-Plant-Guide.pdf" data-title="UConn Native & Sustainable Plant Guide">Preview PDF</button>
+                    <a class="open-link" href="https://ipm.cahnr.uconn.edu/wp-content/uploads/sites/3216/2023/06/UConn-Native-and-Sustainable-Plant-Guide.pdf" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- MOVIES AND VIDEOS -->
+    <section class="resource-section" id="videos">
+        <div class="section-heading">
+            <span class="section-icon" aria-hidden="true">▶️</span>
+            <h2>Movies &amp; Videos</h2>
+        </div>
+        <p class="section-description">
+            Watch and explore videos related to native plant agriculture.
+        </p>
+
+        <div class="resource-grid">
+            <article class="resource-card video-card">
+                <span class="resource-type">YouTube Video</span>
+                <h3>The Potential of Native Plant Agriculture</h3>
+                <div class="video-frame">
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/-BeTiiD7weo"
+                        title="The Potential of Native Plant Agriculture"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="card-actions">
+                    <a class="open-link" href="https://youtu.be/-BeTiiD7weo?is=JiJWsiD2tQdjv85J" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+                </div>
+            </article>
+
+            <article class="resource-card">
+                <span class="resource-type">Film / Project Website</span>
+                <h3>Groundswell</h3>
+                <p>Visit the Groundswell page to learn more about the film and its project.</p>
+                <div class="card-actions">
+                    <button class="preview-button" data-preview="https://bigpictureranch.com/groundswell/" data-title="Groundswell">Preview</button>
+                    <a class="open-link" href="https://bigpictureranch.com/groundswell/" target="_blank" rel="noopener noreferrer">Open website ↗</a>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>Mill River Park · Resources</p>
+</footer>
+
+<!-- WEBSITE PREVIEW POP-UP -->
+<div id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+    <div class="preview-window">
+        <div class="preview-header">
+            <h2 id="preview-title">Website Preview</h2>
+            <div class="preview-header-actions">
+                <a id="preview-open-link" href="#" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
+                <button id="close-preview" type="button" aria-label="Close preview">×</button>
+            </div>
+        </div>
+        <iframe id="preview-frame" title="Website preview" src="about:blank"></iframe>
+        <p class="preview-note">
+            If the website does not appear here, it may block embedded previews.
+            Use “Open in new tab” to visit it directly.
+        </p>
+    </div>
+</div>
+
+<script>
+/* SHOW THE STICKY NAVIGATION AFTER THE HEADER */
+const stickyNav = document.getElementById('sticky-nav');
+const topBar = document.getElementById('top-bar');
+
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+        stickyNav.classList.toggle('visible', !entry.isIntersecting);
+    }, { threshold: 0 });
+    observer.observe(topBar);
+}
+
+/* OPEN AND CLOSE WEBSITE PREVIEW POP-UP */
+const previewModal = document.getElementById('preview-modal');
+const previewFrame = document.getElementById('preview-frame');
+const previewTitle = document.getElementById('preview-title');
+const previewOpenLink = document.getElementById('preview-open-link');
+const closePreviewButton = document.getElementById('close-preview');
+
+document.querySelectorAll('.preview-button').forEach(button => {
+    button.addEventListener('click', () => {
+        const websiteUrl = button.dataset.preview;
+        const websiteTitle = button.dataset.title;
+
+        previewTitle.textContent = websiteTitle;
+        previewOpenLink.href = websiteUrl;
+        previewFrame.src = websiteUrl;
+        previewModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        closePreviewButton.focus();
+    });
+});
+
+function closePreview() {
+    previewModal.classList.remove('open');
+    previewFrame.src = 'about:blank';
+    document.body.style.overflow = '';
+}
+
+closePreviewButton.addEventListener('click', closePreview);
+
+/* CLOSE IF THE VISITOR CLICKS OUTSIDE THE PREVIEW WINDOW */
+previewModal.addEventListener('click', event => {
+    if (event.target === previewModal) {
+        closePreview();
+    }
+});
+
+/* CLOSE WITH THE ESCAPE KEY */
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && previewModal.classList.contains('open')) {
+        closePreview();
+    }
+});
+</script>
+
+</body>
+</html>
